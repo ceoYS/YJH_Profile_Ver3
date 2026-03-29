@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>윤제훈 | Business Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --white: #FFFFFF;
+    --navy: #1A365D;
+    --navy-light: #2D4A7A;
+    --orange: #FF5A36;
+    --orange-light: #FF7A5C;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-300: #D1D5DB;
+    --gray-400: #9CA3AF;
+    --gray-500: #6B7280;
+    --gray-600: #4B5563;
+    --gray-700: #374151;
+    --shadow-sm: 0 1px 2px rgba(26,54,93,0.04);
+    --shadow-md: 0 4px 16px rgba(26,54,93,0.06);
+    --shadow-lg: 0 8px 32px rgba(26,54,93,0.08);
+    --shadow-xl: 0 16px 48px rgba(26,54,93,0.10);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Animated Background Dots ── */
+  .bg-pattern {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-pattern .dot {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--orange);
+    opacity: 0.06;
+    animation: float 20s infinite ease-in-out;
+  }
+  .bg-pattern .dot:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+  .bg-pattern .dot:nth-child(2) { top: 20%; left: 80%; animation-delay: 3s; width: 6px; height: 6px; }
+  .bg-pattern .dot:nth-child(3) { top: 50%; left: 15%; animation-delay: 6s; }
+  .bg-pattern .dot:nth-child(4) { top: 70%; left: 90%; animation-delay: 9s; width: 5px; height: 5px; }
+  .bg-pattern .dot:nth-child(5) { top: 85%; left: 40%; animation-delay: 12s; }
+  .bg-pattern .dot:nth-child(6) { top: 35%; left: 60%; animation-delay: 2s; width: 3px; height: 3px; }
+  .bg-pattern .dot:nth-child(7) { top: 60%; left: 35%; animation-delay: 8s; width: 7px; height: 7px; opacity: 0.04; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) translateX(0px); }
+    25% { transform: translateY(-30px) translateX(15px); }
+    50% { transform: translateY(-10px) translateX(-10px); }
+    75% { transform: translateY(-40px) translateX(5px); }
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Hero Section ── */
+  .hero {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 48px 40px 40px;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--orange) 0%, var(--navy) 100%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #FFF5F3, #FFF0EC);
+    border: 1px solid rgba(255,90,54,0.15);
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-badge .pulse {
+    width: 6px; height: 6px;
+    background: var(--orange);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .hero h1 .en-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--gray-400);
+    margin-left: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    color: var(--gray-500);
+    font-weight: 400;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .hero-subtitle strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* ── Stats Row ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 18px 8px;
+    background: var(--bg);
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .stat-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--orange);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-number .unit {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--gray-500);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* ── Section Card ── */
+  .section-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 36px 40px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 16px;
+    transition: box-shadow 0.3s;
+  }
+
+  .section-card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .section-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Summary ── */
+  .summary-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .summary-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14.5px;
+    color: var(--gray-700);
+    line-height: 1.65;
+  }
+
+  .summary-list li::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--orange);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 9px;
+  }
+
+  /* ── Timeline Experience ── */
+  .timeline {
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px; top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--orange), var(--gray-200));
+    border-radius: 1px;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 32px;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -22px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--orange);
+    z-index: 1;
+  }
+
+  .timeline-item.current .timeline-dot {
+    background: var(--orange);
+    box-shadow: 0 0 0 4px rgba(255,90,54,0.15);
+  }
+
+  .timeline-company {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2px;
+    line-height: 1.4;
+  }
+
+  .timeline-role {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--orange);
+    margin-bottom: 2px;
+  }
+
+  .timeline-period {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--gray-400);
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .timeline-desc {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .timeline-desc li {
+    font-size: 13.5px;
+    color: var(--gray-600);
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .timeline-desc li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--gray-400);
+    font-weight: 700;
+  }
+
+  /* ── Highlight Tags ── */
+  .highlight-tag {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 2px;
+  }
+
+  .highlight-tag.revenue {
+    background: #FFF5F3;
+    color: var(--orange);
+  }
+
+  /* ── Awards / Highlights ── */
+  .awards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .award-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background: var(--bg);
+    border-radius: 12px;
+    transition: transform 0.2s;
+  }
+
+  .award-item:hover {
+    transform: translateX(4px);
+  }
+
+  .award-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #FFF5F3, #FFE8E2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .award-text {
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .award-text .year {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--gray-400);
+    font-weight: 500;
+  }
+
+  /* ── Strengths ── */
+  .strengths-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .strength-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--bg);
+    border-radius: 14px;
+    border-left: 3px solid var(--orange);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .strength-item:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .strength-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .strength-text {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+
+  .strength-sub {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--gray-500);
+    margin-top: 2px;
+  }
+
+  /* ── Education ── */
+  .edu-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: var(--bg);
+    border-radius: 14px;
+  }
+
+  .edu-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .edu-info h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .edu-info p {
+    font-size: 13px;
+    color: var(--gray-500);
+    font-weight: 400;
+  }
+
+  /* ── Contact ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .contact-item:hover {
+    background: var(--gray-200);
+    transform: translateY(-1px);
+  }
+
+  .contact-item.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .contact-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .contact-icon.phone { background: #E8F5E9; }
+  .contact-icon.email { background: #E3F2FD; }
+  .contact-icon.insta { background: #FCE4EC; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 40px 20px 20px;
+    color: var(--gray-400);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .footer .line {
+    width: 40px;
+    height: 2px;
+    background: var(--gray-200);
+    margin: 0 auto 12px;
+    border-radius: 1px;
+  }
+
+  /* ── Animations ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.6s forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.05s; }
+  .fade-up:nth-child(2) { animation-delay: 0.12s; }
+  .fade-up:nth-child(3) { animation-delay: 0.19s; }
+  .fade-up:nth-child(4) { animation-delay: 0.26s; }
+  .fade-up:nth-child(5) { animation-delay: 0.33s; }
+  .fade-up:nth-child(6) { animation-delay: 0.40s; }
+  .fade-up:nth-child(7) { animation-delay: 0.47s; }
+  .fade-up:nth-child(8) { animation-delay: 0.54s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .container {
+      padding: 20px 14px 60px;
+    }
+    .hero, .section-card {
+      padding: 28px 22px;
+      border-radius: 16px;
+    }
+    .hero h1 {
+      font-size: 26px;
+    }
+    .hero h1 .en-name {
+      display: block;
+      margin-left: 0;
+      margin-top: 2px;
+      font-size: 13px;
+    }
+    .stat-number {
+      font-size: 22px;
+    }
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+    .contact-item {
+      grid-column: 1;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Pattern -->
+<div class="bg-pattern">
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+</div>
+
+<div class="container">
+
+  <!-- ═══ HERO ═══ -->
+  <div class="hero fade-up">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      Serial Entrepreneur · Marketer
+    </div>
+    <h1>윤제훈 <span class="en-name">Yun Jehoon</span></h1>
+    <p class="hero-subtitle">
+      <strong>20세 첫 창업</strong> 이후, 광고·커머스 분야에서<br>
+      누적 <strong>11억 원</strong> 매출을 만들어온 실행형 창업가
+    </p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-number">11<span class="unit">억+</span></div>
+        <div class="stat-label">누적 매출</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">6<span class="unit">개</span></div>
+        <div class="stat-label">창업 · 사업</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4<span class="unit">건</span></div>
+        <div class="stat-label">수상 · 선정</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SUMMARY ═══ -->
+  <div class="section-card fade-up">
+    <div class="section-header">
+      <div class="section-icon">💡</div>
+      <h2>About</h2>
+    </div>
+    <ul class="summary-list">
+      <li>마케팅·영업·운영을 통합해 빠른 매출 전환 및 수익 구조를 구축합니다</li>
+      <li>아이디어 단계에서 실제 매출까지, 전 과정을 직접 설계하고 실행합니다</li>
+      <li>실전 경험과 데이터를 기반으로 사업을 검증하고 확장해왔습니다</li>
+    </ul>
+  </div>
+
+  <!-- ═══ EXPERIENCE ═══ -->
+  <div class="section-card fade-up">
+    <div class="section-header">
+      <div class="section-icon">🚀</div>
+      <h2>Experience</h2>
+    </div>
+    <div class="timeline">
+
+      <!-- 디렉터홀딩스 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-company">(주)디렉터홀딩스</div>
+        <div class="timeline-role">마케팅본부장</div>
+        <div class="timeline-period">2025</div>
+        <ul class="timeline-desc">
+          <li>피부과 프랜차이즈 본사 마케팅 전략 및 예산 총괄</li>
+          <li>디렉터의원 강남점 개원 마케팅 초기 전략 및 컨셉 기획</li>
+          <li>사내 최연소 본부장 선임</li>
+        </ul>
+      </div>
+
+      <!-- 산호초메디컬 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-company">산호초메디컬</div>
+        <div class="timeline-role">공동창업자</div>
+        <div class="timeline-period">2024 – 2025</div>
+        <ul class="timeline-desc">
+          <li>대학생 대상 비급여 의료 플랫폼 기획 및 운영</li>
+          <li>전국 주요 대학 총학생회 제휴 및 유입 채널 구축</li>
+          <li>안과·치과·피부과 병의원 제휴를 통한 서비스 인프라 확보</li>
+        </ul>
+      </div>
+
+      <!-- 유니브립 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-company">유니브립 (UNIVLIP)</div>
+        <div class="timeline-role">공동창업자 · 대표</div>
+        <div class="timeline-period">2023 – 2025</div>
+        <ul class="timeline-desc">
+          <li>대학생 타겟 광고대행사 창업, 1년 내 월 매출 6,800만 원 기록</li>
+          <li>신한카드, 네이버페이, 필립모리스, 메이투 등 대기업 캠페인 수행</li>
+          <li>동국대학교 캠퍼스타운 입주 기업 선정</li>
+        </ul>
+        <div style="margin-top:8px;">
+          <span class="highlight-tag revenue">월 6,800만 원</span>
+          <span class="highlight-tag">대기업 캠페인</span>
+        </div>
+      </div>
+
+      <!-- 림픽컴퍼니 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-company">림픽컴퍼니</div>
+        <div class="timeline-role">창업자 · 대표</div>
+        <div class="timeline-period">2023 – 2025</div>
+        <ul class="timeline-desc">
+          <li>배드민턴 용품 커머스 사업 구축</li>
+          <li>일 최대 1,800만 원, 월 최대 7,300만 원 매출 기록</li>
+          <li>리닝, 삼화 배드민턴, KBB SPORTS 공식 판매사</li>
+        </ul>
+        <div style="margin-top:8px;">
+          <span class="highlight-tag revenue">월 7,300만 원</span>
+          <span class="highlight-tag">공식 판매사</span>
+        </div>
+      </div>
+
+      <!-- 에셋코치 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-company">에셋코치 (@assetcoach0)</div>
+        <div class="timeline-role">공동창업자</div>
+        <div class="timeline-period">2024</div>
+        <ul class="timeline-desc">
+          <li>경제 콘텐츠 기반 인스타그램 계정 구축 · 운영</li>
+          <li>팔로워 3.5만 명 확보</li>
+        </ul>
+      </div>
+
+      <!-- 텐덤 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-company">(주)텐덤</div>
+        <div class="timeline-role">PM (Product Manager)</div>
+        <div class="timeline-period">2024</div>
+        <ul class="timeline-desc">
+          <li>'애드캠퍼스' 및 '베어유' 서비스 기획</li>
+        </ul>
+      </div>
+
+      <!-- 공군 -->
+      <div class="timeline-item current">
+        <div class="timeline-dot"></div>
+        <div class="timeline-company">대한민국 공군</div>
+        <div class="timeline-role">기반통신체계정비병</div>
+        <div class="timeline-period">2025 – 현재 (2027.08 전역 예정)</div>
+        <ul class="timeline-desc">
+          <li>통신 장비 유지보수 및 운용</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ HIGHLIGHTS ═══ -->
+  <div class="section-card fade-up">
+    <div class="section-header">
+      <div class="section-icon">🏆</div>
+      <h2>Highlights</h2>
+    </div>
+    <div class="awards-grid">
+      <div class="award-item">
+        <div class="award-icon">🎓</div>
+        <div class="award-text">
+          건국대학교 <strong>'학생 창업 대표자 30인'</strong> 선정
+          <div class="year">2024</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🥇</div>
+        <div class="award-text">
+          Connect 창업 아이디어톤 <strong>최우수상</strong> (팀장)
+          <div class="year">2024</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">📦</div>
+        <div class="award-text">
+          KBB SPORTS <strong>전국 최다 판매처</strong> 선정
+          <div class="year">2024.12</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">📈</div>
+        <div class="award-text">
+          토스증권 실전투자대회 <strong>Top 100</strong> (3,000만 원 리그)
+          <div class="year">2025.05</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CORE STRENGTHS ═══ -->
+  <div class="section-card fade-up">
+    <div class="section-header">
+      <div class="section-icon">⚡</div>
+      <h2>Core Strengths</h2>
+    </div>
+    <div class="strengths-grid">
+      <div class="strength-item">
+        <div class="strength-icon">🎯</div>
+        <div>
+          <div class="strength-text">아이디어를 매출로 전환하는 실행력</div>
+          <div class="strength-sub">생각에 그치지 않고, 빠르게 시장에서 검증합니다</div>
+        </div>
+      </div>
+      <div class="strength-item">
+        <div class="strength-icon">🔧</div>
+        <div>
+          <div class="strength-text">유입부터 수익화까지 비즈니스 구조 설계</div>
+          <div class="strength-sub">마케팅·영업·운영을 아우르는 통합 사업 설계</div>
+        </div>
+      </div>
+      <div class="strength-item">
+        <div class="strength-icon">📊</div>
+        <div>
+          <div class="strength-text">빠른 실행 기반 사업 검증 및 확장</div>
+          <div class="strength-sub">데이터와 실전 경험으로 스케일업을 만듭니다</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ EDUCATION ═══ -->
+  <div class="section-card fade-up">
+    <div class="section-header">
+      <div class="section-icon">📚</div>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🏫</div>
+      <div class="edu-info">
+        <h3>건국대학교 산업공학과</h3>
+        <p>재학 중 · 2029년 2월 졸업 예정</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CONTACT ═══ -->
+  <div class="section-card fade-up">
+    <div class="section-header">
+      <div class="section-icon">📬</div>
+      <h2>Contact</h2>
+    </div>
+    <div class="contact-grid">
+      <a href="tel:010-4170-1644" class="contact-item">
+        <div class="contact-icon phone">📞</div>
+        <span>010-4170-1644</span>
+      </a>
+      <a href="mailto:yjh4334@naver.com" class="contact-item">
+        <div class="contact-icon email">✉️</div>
+        <span>yjh4334@naver.com</span>
+      </a>
+      <a href="https://instagram.com/yunjehoon" target="_blank" rel="noopener" class="contact-item full-width">
+        <div class="contact-icon insta">📷</div>
+        <span>@yunjehoon</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer fade-up">
+    <div class="line"></div>
+    © 2026 Yun Jehoon. All rights reserved.
+  </div>
+
+</div>
+
+</body>
+</html>
